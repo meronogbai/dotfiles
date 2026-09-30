@@ -107,6 +107,7 @@ return {
 					"json-lsp",
 					"lua-language-server",
 					"phpactor",
+					"oxfmt",
 					"prettierd",
 					"prisma-language-server",
 					"pyright",
@@ -260,6 +261,9 @@ return {
 				},
 			})
 
+			-- Prefer the project-local oxfmt; use prettierd when it is unavailable.
+			local web_formatters = { "oxfmt", "prettierd", stop_after_first = true }
+
 			conform.setup({
 				formatters_by_ft = {
 					lua = { "stylua" },
@@ -267,18 +271,18 @@ return {
 					terraform = { "terraform_fmt" },
 					tf = { "terraform_fmt" },
 					python = { "ruff_format" },
-					javascript = { "prettierd" },
-					javascriptreact = { "prettierd" },
-					typescript = { "prettierd" },
-					typescriptreact = { "prettierd" },
-					vue = { "prettierd" },
-					css = { "prettierd" },
-					scss = { "prettierd" },
-					html = { "prettierd" },
-					json = { "prettierd" },
-					jsonc = { "prettierd" },
-					yaml = { "prettierd" },
-					markdown = { "prettierd" },
+					javascript = web_formatters,
+					javascriptreact = web_formatters,
+					typescript = web_formatters,
+					typescriptreact = web_formatters,
+					vue = web_formatters,
+					css = web_formatters,
+					scss = web_formatters,
+					html = web_formatters,
+					json = web_formatters,
+					jsonc = web_formatters,
+					yaml = web_formatters,
+					markdown = web_formatters,
 				},
 				format_on_save = {
 					timeout_ms = 1000,
