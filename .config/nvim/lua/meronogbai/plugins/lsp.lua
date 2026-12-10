@@ -117,7 +117,7 @@ return {
 					"stylua",
 					"tailwindcss-language-server",
 					"terraform-ls",
-					"tsgo",
+					"tsc",
 					"yaml-language-server",
 					"taplo",
 				},
