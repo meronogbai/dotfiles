@@ -1,21 +1,13 @@
 -- See https://www.reddit.com/r/neovim/comments/12c4ad8/closing_unused_buffers/
 
--- Keep track of unused buffers
-vim.api.nvim_create_autocmd({ "BufRead" }, {
-	group = vim.api.nvim_create_augroup("startup", {
-		clear = false,
-	}),
-	pattern = { "*" },
-	callback = function()
-		vim.api.nvim_create_autocmd({ "InsertEnter", "BufModifiedSet" }, {
-			buffer = 0,
-			once = true,
-			callback = function()
-				vim.fn.setbufvar(vim.api.nvim_get_current_buf(), "bufpersist", 1)
-			end,
-		})
-	end,
-})
+-- Keep buffers that have been edited or entered in insert mode.
+local group = vim.api.nvim_create_augroup("CloseUnusedBuffers", { clear = true })
+local function keep_buffer(event)
+	vim.b[event.buf].bufpersist = 1
+end
+
+vim.api.nvim_create_autocmd("InsertEnter", { group = group, callback = keep_buffer })
+vim.api.nvim_create_autocmd("OptionSet", { group = group, pattern = "modified", callback = keep_buffer })
 
 -- Close unused buffers
 vim.keymap.set("n", "<leader>bu", function()
